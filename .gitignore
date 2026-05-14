@@ -1,0 +1,10 @@
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.env
+*.egg-info/
+dist/
+build/
+~/.local/share/nas_manager/
+~/.config/nas_manager/credentials/
