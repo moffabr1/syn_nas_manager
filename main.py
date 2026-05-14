@@ -2,7 +2,11 @@
 NAS Manager — main entry point
 """
 import sys
+import os
 import traceback
+
+# Ensure we always run from the project directory regardless of how we're launched
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
 from PySide6.QtWidgets import QApplication
 from PySide6.QtCore import Qt, qInstallMessageHandler, QtMsgType
 from app.ui.main_window import MainWindow

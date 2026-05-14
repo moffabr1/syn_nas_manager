@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Synology NAS Manager
+Comment=Manage Synology NAS devices on your local network
+Exec=/Development/syn_nas_manager/venv/bin/python /Development/syn_nas_manager/main.py
+Icon=syn_nas_manager
+Terminal=false
+Categories=Network;FileManager;
+Keywords=NAS;Synology;SMB;CIFS;Network;Mount;
+StartupNotify=true
+StartupWMClass=syn-nas-manager
