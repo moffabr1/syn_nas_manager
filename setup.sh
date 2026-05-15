@@ -82,3 +82,23 @@ echo "  python main.py"
 echo ""
 echo "For development:"
 echo ""
+
+# ── Optional desktop integration ──────────────────────────────────────────
+
+echo ""
+read -p "Install desktop icon and app menu entry? [y/N] " -n 1 -r
+echo ""
+if [[ $REPLY =~ ^[Yy]$ ]]; then
+    mkdir -p ~/.local/share/icons/hicolor/256x256/apps
+    mkdir -p ~/.local/share/icons/hicolor/scalable/apps
+
+    cp assets/icons/syn_nas_manager.png ~/.local/share/icons/hicolor/256x256/apps/
+    cp assets/icons/syn_nas_manager.svg ~/.local/share/icons/hicolor/scalable/apps/
+    gtk-update-icon-cache -f -t ~/.local/share/icons/hicolor/ 2>/dev/null || true
+
+    sed "s|/Development/syn_nas_manager|$(pwd)|g" assets/syn_nas_manager.desktop \
+        > ~/.local/share/applications/syn_nas_manager.desktop
+    update-desktop-database ~/.local/share/applications/ 2>/dev/null || true
+
+    echo -e "${GREEN}Desktop entry installed — look for 'Synology NAS Manager' in your apps menu.${NC}"
+fi

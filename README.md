@@ -87,6 +87,29 @@ source venv/bin/activate
 python main.py
 ```
 
+## Desktop integration (optional)
+
+To add Synology NAS Manager to your applications menu with an icon:
+
+```bash
+# Install icons into hicolor theme
+mkdir -p ~/.local/share/icons/hicolor/256x256/apps
+mkdir -p ~/.local/share/icons/hicolor/scalable/apps
+
+cp assets/icons/syn_nas_manager.png ~/.local/share/icons/hicolor/256x256/apps/
+cp assets/icons/syn_nas_manager.svg ~/.local/share/icons/hicolor/scalable/apps/
+gtk-update-icon-cache -f -t ~/.local/share/icons/hicolor/
+
+# Install desktop entry — update the Exec path to match where you cloned the repo
+sed "s|/Development/syn_nas_manager|$(pwd)|g" assets/syn_nas_manager.desktop \
+    > ~/.local/share/applications/syn_nas_manager.desktop
+update-desktop-database ~/.local/share/applications/
+```
+
+The app will appear as "Synology NAS Manager" in your applications menu.
+
+> **Note:** The desktop entry uses the full path to the venv Python. If you clone to a different location the `sed` command above handles that automatically.
+
 ## Development setup
 
 ```bash
